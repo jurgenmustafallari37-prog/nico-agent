@@ -1,0 +1,16 @@
+kunden_nr,firma,ort,ansprechperson,email,servicestufe
+K-1001,Alpenblick Käserei AG,Thun,Sandra Meier,s.meier@alpenblick-kaese.ch,Premium
+K-1002,Velo Huber GmbH,Winterthur,Marco Huber,m.huber@velohuber.ch,Standard
+K-1003,Seeland Gemüse Genossenschaft,Ins,Lea Schwab,l.schwab@seeland-gemuese.ch,Premium
+K-1004,Pharma Nova SA,Basel,Dr. Luca Rossi,l.rossi@pharmanova.ch,Premium
+K-1005,Bürowelt Keller AG,Luzern,Thomas Keller,t.keller@buerowelt.ch,Standard
+K-1006,Bergsport Zogg,Chur,Anna Zogg,anna@bergsport-zogg.ch,Basic
+K-1007,Tessin Vini SA,Lugano,Giulia Bernasconi,g.bernasconi@tessinvini.ch,Standard
+K-1008,ElektroTec Brunner AG,Aarau,Reto Brunner,r.brunner@elektrotec.ch,Premium
+K-1009,Möbel Schärer GmbH,St. Gallen,Petra Schärer,p.schaerer@moebel-schaerer.ch,Standard
+K-1010,BioBäck Zürich,Zürich,Nicole Frei,n.frei@biobaeck.ch,Basic
+K-1011,Uhrenatelier Jaquet,La Chaux-de-Fonds,Philippe Jaquet,p.jaquet@atelier-jaquet.ch,Premium
+K-1012,Gartencenter Grünwald,Bern,Simon Wyss,s.wyss@gruenwald-garten.ch,Standard
+K-1013,Medizintechnik Alpina AG,Zug,Sarah Kälin,s.kaelin@alpina-medtech.ch,Premium
+K-1014,Druckerei Schmid,Olten,Beat Schmid,b.schmid@druckerei-schmid.ch,Basic
+K-1015,Sportshop Engadin,St. Moritz,Fadri Caviezel,f.caviezel@sportshop-engadin.ch,Standard

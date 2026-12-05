@@ -1,0 +1,26 @@
+
+/workspace/nico-agent/.venv/lib/python3.12/site-packages/mistralai/vibe_agents/sdk/app/worker/serve.py:148: FutureWarning: get_mistral_client() without run_as was used outside a workflow execution; in v4 the default becomes run_as=RunAs.AUTO, which raises there. Pass run_as=RunAs.DEPLOYMENT (from mistralai.workflows.core.auth import RunAs).
+  client = get_mistral_client()
+
+✓ Agent nico is serving on agents-sdk-nico
+
+  Try the agent:
+  • in Vibe Code Web:          https://chat.mistral.ai/managed-agents/nico?source=agents_api&shareContext=%7B%22organizationId%22%3A%22d9ea83b9-15b7-4e6d-84dd-ec51ac1bc8bf%22%2C%22workspaceId%22%3A%22876d9e00-8352-4b68-9b0c-b526a01a1d6c%22%7D
+  • programmatically, using the Session API: https://docs-internal-frameworks.mistral.ai/agents-sdk/learn/sessions/
+
+  Debug:  https://console.mistral.ai/managed-agents/01a246d6-14a9-76b1-a9fa-604a613def24/sessions?shareContext=%7B%22organizationId%22%3A%22d9ea83b9-15b7-4e6d-84dd-ec51ac1bc8bf%22%2C%22workspaceId%22%3A%22876d9e00-8352-4b68-9b0c-b526a01a1d6c%22%7D
+
+Press Ctrl+C to stop.
+
+2026-12-05 15:37:01 [warning  ] mistral_stream_retry           attempt=1 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=0.7537110596381722 status_code=429
+2026-12-05 15:37:02 [warning  ] mistral_stream_retry           attempt=2 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=1.3551171855818618 status_code=429
+2026-12-05 15:37:04 [warning  ] mistral_stream_retry           attempt=3 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=2.1797267798163436 status_code=429
+2026-12-05 15:37:08 [warning  ] mistral_stream_retry           attempt=4 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=4.625612398084813 status_code=429
+2026-12-05 15:37:33 [warning  ] mistral_stream_retry           attempt=1 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=0.5136578271238763 status_code=429
+2026-12-05 15:37:34 [warning  ] mistral_stream_retry           attempt=2 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=1.6864834276286143 status_code=429
+2026-12-05 15:37:37 [warning  ] mistral_stream_retry           attempt=3 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=2.8435360225952246 status_code=429
+2026-12-05 15:37:40 [warning  ] mistral_stream_retry           attempt=4 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=4.589126541071276 status_code=429
+2026-12-05 15:38:36 [warning  ] mistral_stream_retry           attempt=1 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=1.1582333992454545 status_code=429
+2026-12-05 15:38:43 [warning  ] mistral_stream_retry           attempt=2 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=1.724991074062485 status_code=429
+2026-12-05 15:38:47 [warning  ] mistral_stream_retry           attempt=3 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=2.1696340943293837 status_code=429
+2026-12-05 15:38:50 [warning  ] mistral_stream_retry           attempt=4 exception_type=SDKError retry_after_seconds=None retryable=True sleep_seconds=4.5140217238842695 status_code=429
