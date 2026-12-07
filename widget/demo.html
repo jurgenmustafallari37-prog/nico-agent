@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwiftTrans Logistik AG – Demo mit Nico-Chat</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#eef2f7;color:#1a2233}
+  header{background:#0b3d6e;color:#fff;padding:32px 24px}
+  header h1{margin:0 0 6px;font-size:26px}
+  header p{margin:0;opacity:.85}
+  main{max-width:880px;margin:32px auto;padding:0 24px}
+  .card{background:#fff;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  h2{margin-top:0;color:#0b3d6e}
+  code{background:#f2f5f9;padding:2px 6px;border-radius:4px;font-size:.9em}
+</style>
+</head>
+<body>
+<header>
+  <h1>SwiftTrans Logistik AG</h1>
+  <p>Demo-Seite: unten rechts öffnet sich der Chat mit Nico.</p>
+</header>
+<main>
+  <div class="card">
+    <h2>Fragen zu Sendungen, Kunden und Firmenregeln?</h2>
+    <p>Klicken Sie auf den <strong>💬-Button unten rechts</strong>. Nico beantwortet Fragen von
+    Mitarbeitenden ausschliesslich anhand der SwiftTrans-Daten (Kundenliste, Sendungsliste, Firmeninfo)
+    und nennt jeweils die relevante Sendungs- oder Kundennummer.</p>
+    <p>Beispielfragen: «Was ist der Status von S-26015?» · «Welcher Kundenberater betreut K-1004?» ·
+    «Was gilt bei Verzögerungen für Premium-Kunden?»</p>
+  </div>
+  <div class="card">
+    <h2>Einbindung in die echte Website</h2>
+    <p>Diese Demoseite verwendet <code>widget/nico-chat.js</code>. Auf der Firmenwebsite genügt
+    eine Zeile vor <code>&lt;/body&gt;</code>:</p>
+    <p><code>&lt;script src="/js/nico-chat.js"&gt;&lt;/script&gt;</code></p>
+    <p>Siehe <code>widget/README.md</code> für Details und Konfiguration.</p>
+  </div>
+</main>
+<script src="nico-chat.js"></script>
+</body>
+</html>

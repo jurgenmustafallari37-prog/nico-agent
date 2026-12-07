@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nico – Kundenassistent | SwiftTrans Logistik AG</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef2f7;height:100vh;display:flex;flex-direction:column}
+  header{background:#0b3d6e;color:#fff;padding:22px 28px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  header h1{font-size:24px;font-weight:600}
+  header p{font-size:14px;opacity:.85;margin-top:3px}
+  #chat{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px;max-width:860px;width:100%;margin:0 auto}
+  .msg{max-width:78%;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .user{align-self:flex-end;background:#0b3d6e;color:#fff;border-bottom-right-radius:4px}
+  .bot{align-self:flex-start;background:#fff;color:#1a2233;border:1px solid #dde4ee;border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .bot.err{background:#fdecec;border-color:#e6b3b3;color:#7a1f1f}
+  #form{background:#fff;border-top:1px solid #dde4ee;padding:14px 24px}
+  #zeile{max-width:860px;margin:0 auto;display:flex;gap:10px}
+  #eingabe{flex:1;padding:12px 16px;border:1px solid #c6d0de;border-radius:10px;font-size:15px;outline:none}
+  #eingabe:focus{border-color:#0b3d6e}
+  button{background:#0b3d6e;color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:15px;cursor:pointer}
+  button:hover{background:#12518f}
+  button:disabled{background:#9db3cc;cursor:wait}
+  .hinweis{max-width:860px;margin:10px auto 0;font-size:12px;color:#5b6b80;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nico – Kundenassistent</h1>
+  <p>Dein digitaler Assistent für den Arbeitsalltag · SwiftTrans Logistik AG</p>
+</header>
+
+<div id="chat">
+  <div class="msg bot">Guten Tag! Ich bin Nico. Fragen Sie mich zu Kunden (K-…), Sendungen (S-…) und den Firmenregeln – z.&nbsp;B. «Was ist der Status von S-26015?»</div>
+</div>
+
+<div id="form">
+  <form id="zeile" autocomplete="off">
+    <input id="eingabe" type="text" placeholder="Deine Frage an Nico …" autofocus>
+    <button id="senden" type="submit">Senden</button>
+  </form>
+  <p class="hinweis">Nico antwortet ausschliesslich anhand der SwiftTrans-Testdaten (Kundenliste, Sendungsliste, Firmeninfo) und nennt die relevante Nummer.</p>
+</div>
+
+<script>
+  const chat = document.getElementById('chat');
+  const form = document.getElementById('zeile');
+  const eingabe = document.getElementById('eingabe');
+  const senden = document.getElementById('senden');
+  const verlauf = [];
+
+  function bubble(text, rolle, klasse) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + (rolle === 'user' ? 'user' : 'bot' + (klasse ? ' ' + klasse : ''));
+    div.textContent = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+    return div;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const frage = eingabe.value.trim();
+    if (!frage) return;
+    eingabe.value = '';
+    senden.disabled = true;
+    bubble(frage, 'user');
+    verlauf.push({ role: 'user', content: frage });
+    const wart = bubble('Nico denkt nach …', 'bot');
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: verlauf })
+      });
+      const daten = await res.json();
+      const antwort = daten.reply || ('Fehler: ' + (daten.error || 'unbekannt'));
+      wart.textContent = antwort;
+      wart.classList.toggle('err', !daten.reply);
+      verlauf.push({ role: 'assistant', content: antwort });
+    } catch (err) {
+      wart.textContent = 'Verbindungsfehler: ' + err.message;
+      wart.classList.add('err');
+    } finally {
+      senden.disabled = false;
+      eingabe.focus();
+    }
+  });
+</script>
+</body>
+</html>
